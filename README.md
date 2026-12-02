@@ -6,7 +6,7 @@
 </picture>
 
 **Depend on the extension boundary, not an entire framework.**<br>
-Small, versioned interfaces for applications, middleware, providers, stability and runtime compatibility.
+Small, versioned interfaces for applications, middleware, providers, transports, stability and runtime compatibility.
 
 [![Packagist](https://img.shields.io/packagist/v/pushinbr/pam-contracts?label=packagist&color=f53003)](https://packagist.org/packages/pushinbr/pam-contracts)
 ![PHP 8.5](https://img.shields.io/badge/php-8.5-777bb4)
@@ -73,7 +73,7 @@ final class AuditServiceProvider implements ServiceProviderInterface
 <a id="why-this-exists"></a>
 ## <picture><img src=".github/assets/icons/sparkle.svg" width="22" height="22" alt=""></picture> Why this exists
 
-Small, versioned contracts for packages that extend PAM. It contains the HTTP application and middleware contracts, service providers, stability values and native runtime compatibility checks. It does not contain a router or server.
+Small, versioned contracts for packages that extend PAM. It contains the HTTP application and middleware contracts, service providers, stability values and native runtime compatibility checks. It also defines the provider contract for queue, pub/sub, stream, and RPC transports. It does not contain a router, broker client, or server.
 
 | | |
 | --- | --- |
@@ -99,6 +99,9 @@ What you can build:
 | `Package\ServiceProviderInterface` | Register and boot package integrations. |
 | `Runtime\RuntimeCompatibility` | Discover ABI/capabilities and assert required runtime features. |
 | `Runtime\Stability` | Represent the documented contract maturity (`Experimental`, `Stable`, `Deprecated`). |
+| `Transport\TransportProviderInterface` | Implement a queue, pub/sub, stream, or RPC transport and describe it with a strict `Transport\TransportDescriptor` (`TransportKind`, `TransportCapability`). |
+| `Transport\TransportWorker` | Run a provider with bounded batching, payload checks, cancellation, acknowledge/retry/reject decisions (`MessageResult`, `MessageDisposition`), and integer-coded observations (`TransportEventCode`). |
+| `Transport\TransportApplicationInterface` | Optional application contract for registering transport providers; HTTP-only applications keep working without it. |
 
 All classes live under `Pam\Contracts\`. This package intentionally contains no router, server, or application implementation. Depend on it when publishing reusable PAM extensions that need stable contracts without forcing [PAM HTTP](https://github.com/push-in/pam-http) on consumers.
 
